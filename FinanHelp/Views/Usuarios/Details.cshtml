@@ -1,0 +1,97 @@
+﻿@model FinanHelp.Models.Usuario
+
+@{
+    ViewData["Title"] = "Detalles del Usuario";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h2 class="titulo-pagina" style="border-left: none;">
+                        <i class="bi bi-person-lines-fill"></i> Ficha de Usuario
+                    </h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="row g-4">
+
+                        <!-- COLUMNA 1: Identidad -->
+                        <div class="col-md-6">
+                            <h5 class="text-warning border-bottom pb-2 mb-3">Identidad</h5>
+
+                            <dl class="row">
+                                <dt class="col-sm-4 text-muted">Nombre:</dt>
+                                <dd class="col-sm-8 fw-bold">@Model.Nombres @Model.Apellidos</dd>
+
+                                <dt class="col-sm-4 text-muted">Documento:</dt>
+                                <dd class="col-sm-8">@Model.TipoDocumento @Model.NumeroDocumento</dd>
+
+                                <dt class="col-sm-4 text-muted">Nacimiento:</dt>
+                                <dd class="col-sm-8">@Model.FechaNacimiento?.ToString("dd/MM/yyyy")</dd>
+
+                                <dt class="col-sm-4 text-muted">Ocupación:</dt>
+                                <dd class="col-sm-8">@Model.Ocupacion</dd>
+                            </dl>
+                        </div>
+
+                        <!-- COLUMNA 2: Contacto y Estado -->
+                        <div class="col-md-6">
+                            <h5 class="text-warning border-bottom pb-2 mb-3">Contacto y Estado</h5>
+
+                            <dl class="row">
+                                <dt class="col-sm-4 text-muted">Correo:</dt>
+                                <dd class="col-sm-8">@Model.Correo</dd>
+
+                                <dt class="col-sm-4 text-muted">Teléfono:</dt>
+                                <dd class="col-sm-8">@Model.PrefijoPais @Model.Telefono</dd>
+
+                                <dt class="col-sm-4 text-muted">Ingresos:</dt>
+                                <dd class="col-sm-8 text-success fw-bold">
+                                    @string.Format("{0:C0}", Model.NivelIngresos)
+                                </dd>
+
+                                <dt class="col-sm-4 text-muted">Estado:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge @(Model.EstadoUsuario == "Activo" ? "bg-success" : "bg-danger")">
+                                        @Model.EstadoUsuario
+                                    </span>
+                                    <span class="badge bg-secondary ms-1">@Model.Rol</span>
+                                </dd>
+                            </dl>
+                        </div>
+
+                        <!-- COLUMNA 3: Auditoría (Solo Info Técnica) -->
+                        <div class="col-12 mt-3">
+                            <div class="p-3 rounded bg-dark border border-secondary">
+                                <div class="row text-center text-muted small">
+                                    <div class="col-md-6">
+                                        <strong>Registrado:</strong> @Model.FechaRegistro?.ToString("f")
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Último Acceso:</strong> @Model.FechaUltimoAcceso?.ToString("f")
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="text-center mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model?.IdUsuario" class="botonAmarillo me-3">
+                            <i class="bi bi-pencil-square"></i> Editar
+                        </a>
+                        <a asp-action="Index" class="btn btn-outline-light">
+                            <i class="bi bi-arrow-left"></i> Volver
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

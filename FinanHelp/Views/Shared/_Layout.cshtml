@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FinanHelp</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- CSS Consolidado (Solo 1 archivo) -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FinanHelp.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+</head>
+<body>
+    @{
+        var esAdmin = User.IsInRole("Admin");
+        var estaAutenticado = User.Identity.IsAuthenticated;
+        var nombreUsuario = User.Identity.Name ?? "Usuario";
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand logoFinanHelp" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/img/logofinanhelp.png" alt="FinanHelp Logo" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <!-- Icono hamburguesa blanco (Bootstrap por defecto es negro) -->
+                    <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    @if (estaAutenticado)
+                    {
+                        <ul class="navbar-nav flex-grow-1">
+                            <!-- PERFIL -->
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Usuarios" asp-action="Index">
+                                    <i class="bi bi-person-circle"></i> Hola, @nombreUsuario
+                                </a>
+                            </li>
+
+                            <!-- GESTIÓN PRINCIPAL -->
+                            <li class="nav-item"><a class="nav-link" asp-controller="Cuentas" asp-action="Index">Cuentas</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Movimientos" asp-action="Index">Movimientos</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Categorias" asp-action="Index">Categorías</a></li>
+
+                            <!-- PLANIFICACIÓN -->
+                            <li class="nav-item"><a class="nav-link" asp-controller="Presupuestos" asp-action="Index">Presupuestos</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Suscripciones" asp-action="Index">Suscripciones</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Deudas" asp-action="Index">Deudas</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Metas" asp-action="Index">Metas</a></li>
+
+                            <!-- EXTRAS -->
+                            <li class="nav-item"><a class="nav-link" asp-controller="Logros" asp-action="Index">Logros</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Alertas" asp-action="Index">Alertas</a></li>
+
+                            <!-- ADMIN -->
+                            @if (esAdmin)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-danger fw-bold" asp-controller="Usuarios" asp-action="Reporte">Reporte</a>
+                                </li>
+                            }
+                        </ul>
+
+                        <!-- SALIR -->
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link-logout" asp-controller="Auth" asp-action="Logout"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a>
+                            </li>
+                        </ul>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container text-center">
+            &copy; 2025 Página Web FinanHelp. Todos los derechos reservados -
+            <a class="priv-link" asp-controller="Home" asp-action="Privacy">Privacidad</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

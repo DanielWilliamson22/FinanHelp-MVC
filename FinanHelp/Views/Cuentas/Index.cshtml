@@ -1,0 +1,62 @@
+﻿@model IEnumerable<FinanHelp.Models.Cuenta>
+
+@{
+    ViewData["Title"] = "Mis Cuentas";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">Mis Cuentas y Billeteras</h1>
+        <a asp-action="Create" class="botonAmarillo"><i class="bi bi-plus-lg"></i> Nueva Cuenta</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Entidad</th>
+                    <th>Saldo Actual</th>
+                    <th>Tipo</th>
+                    <th>Estado</th>
+                    @if (esAdmin)
+                    {
+                        <th>Dueño</th>
+                    }
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-warning">
+                            <i class="bi bi-wallet2"></i> @Html.DisplayFor(modelItem => item.NombrePersonalizado)
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.EntidadFinanciera)</td>
+                        <td class="fw-bold text-success">
+                            @string.Format("{0:C0}", item.SaldoActual)
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.TipoCuenta)</td>
+                        <td>
+                            <span class="badge @(item.EstadoCuenta == "Activa" ? "bg-success" : "bg-secondary")">
+                                @Html.DisplayFor(modelItem => item.EstadoCuenta)
+                            </span>
+                        </td>
+                        @if (esAdmin)
+                        {
+                            <td>@item.IdUsuarioNavigation?.Correo</td>
+                        }
+
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdCuenta" title="Ver"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.IdCuenta" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.IdCuenta" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

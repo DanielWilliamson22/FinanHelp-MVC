@@ -1,0 +1,35 @@
+﻿@model FinanHelp.Models.Deuda
+
+@{
+    ViewData["Title"] = "Eliminar Deuda";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h4 class="m-0"><i class="bi bi-x-circle"></i> Eliminar Registro de Deuda</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="text-white mb-4">¿Quieres borrar este registro? Asegúrate de que ya no sea necesario.</p>
+
+                    <div class="card bg-dark border-secondary mx-auto mb-4 p-3">
+                        <h4 class="text-warning mb-1">@Model.NombreDeuda</h4>
+                        <p class="text-white-50 mb-1">Acreedor: @Model.Acreedor</p>
+                        <h3 class="text-danger mt-2">Pendiente: @string.Format("{0:C0}", Model.SaldoPendiente)</h3>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdDeuda" />
+                        <button type="submit" class="btn btn-danger btn-lg me-2">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-light btn-lg">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

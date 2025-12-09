@@ -1,0 +1,51 @@
+﻿@model FinanHelp.Models.Categoria
+
+@{
+    ViewData["Title"] = "Nueva Categoría";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h2 class="titulo-pagina" style="border-left: none;">Nueva Categoría</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="NombreCategoria" class="form-control bg-dark text-white border-secondary" placeholder="Nombre" />
+                            <label asp-for="NombreCategoria" class="text-white-50">Nombre</label>
+                            <span asp-validation-for="NombreCategoria" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select asp-for="TipoOperacion" class="form-select bg-dark text-white border-secondary">
+                                <option value="Gasto">Gasto</option>
+                                <option value="Ingreso">Ingreso</option>
+                                <option value="Transferencia">Transferencia</option>
+                                <option value="Inversion">Inversión</option>
+                            </select>
+                            <label asp-for="TipoOperacion" class="text-white-50">Tipo de Operación</label>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="botonAmarillo me-2"><i class="bi bi-save"></i> Guardar</button>
+                            <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

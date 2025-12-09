@@ -1,0 +1,63 @@
+﻿@model IEnumerable<FinanHelp.Models.Suscripcion>
+
+@{
+    ViewData["Title"] = "Mis Suscripciones";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">Gestión de Suscripciones</h1>
+        <a asp-action="Create" class="botonAmarillo">
+            <i class="bi bi-plus-lg"></i> Nueva Suscripción
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Costo Mensual</th>
+                    <th>Día de Pago</th>
+
+                    @if (esAdmin)
+                    {
+                        <th>Usuario</th>
+                    }
+
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-warning">
+                            <i class="bi bi-credit-card-2-front"></i> @Html.DisplayFor(modelItem => item.NombreServicio)
+                        </td>
+                        <td class="text-white">
+                            @string.Format("{0:C0}", item.Monto)
+                        </td>
+                        <td>
+                            Día @Html.DisplayFor(modelItem => item.DiaPago)
+                        </td>
+
+                        @if (esAdmin)
+                        {
+                            <td>
+                                @Html.DisplayFor(modelItem => item.IdUsuarioNavigation.Correo)
+                            </td>
+                        }
+
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdSuscripcion" title="Ver"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.IdSuscripcion" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.IdSuscripcion" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

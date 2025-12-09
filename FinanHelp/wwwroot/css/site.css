@@ -1,0 +1,247 @@
+/* =========================================
+   VARIABLES GLOBALES (COLORES)
+   ========================================= */
+:root {
+    --black-principal: #010818; /* rgb(1, 8, 24) */
+    --darkblue-principal: #000f26; /* rgb(0, 15, 38) */
+    --blue-principal: #072d54; /* rgb(7, 45, 84) */
+    --yellow-principal: #f2c94c; /* Amarillo principal */
+    --color-white: #ffffff;
+    --color-danger: #ff4d4d;
+    --color-danger-hover: #ff9999;
+}
+
+/* =========================================
+   ESTRUCTURA BASE
+   ========================================= */
+html {
+    font-size: 14px;
+    color: var(--color-white);
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px; /* Espacio para footer */
+    background-color: var(--darkblue-principal);
+    color: var(--color-white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    color: var(--color-white);
+}
+
+/* Focus accesibilidad */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* =========================================
+   NAVBAR (MENÚ SUPERIOR)
+   ========================================= */
+header nav {
+    background-color: var(--black-principal);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.navbar-brand.logoFinanHelp img {
+    height: 40px;
+    width: auto;
+    transition: transform 0.3s;
+}
+
+.navbar-brand.logoFinanHelp:hover img {
+    transform: scale(1.05);
+}
+
+/* Enlaces del Menú */
+.navbar-nav .nav-item .nav-link {
+    color: var(--yellow-principal) !important; /* Forzamos amarillo */
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin: 0 5px;
+}
+
+    /* Efecto Hover: Blanco y Subrayado */
+    .navbar-nav .nav-item .nav-link:hover {
+        color: var(--color-white) !important;
+        text-decoration: underline;
+        text-decoration-color: var(--color-white);
+        text-underline-offset: 4px;
+    }
+
+    /* Enlace activo (opcional) */
+    .navbar-nav .nav-item .nav-link.active {
+        color: var(--color-white) !important;
+        font-weight: bold;
+    }
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    background-color: var(--black-principal);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px; /* Vertically center text */
+}
+
+    footer .priv-link {
+        color: var(--yellow-principal);
+        text-decoration: none;
+        font-weight: bold;
+        margin-left: 5px;
+    }
+
+        footer .priv-link:hover {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+
+/* =========================================
+   BOTONES PERSONALIZADOS
+   ========================================= */
+/* Animación general */
+button:hover, .btnPersonalizado:hover {
+    transform: scale(1.05); /* Un poco menos agresivo que 1.1 */
+}
+
+.botonAmarillo {
+    background-color: var(--yellow-principal);
+    color: var(--black-principal);
+    border: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+    .botonAmarillo:hover {
+        background-color: #ffdb6e; /* Un amarillo más claro al hover */
+    }
+
+.botonAzul {
+    background-color: var(--blue-principal);
+    color: var(--color-white);
+    border: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.botonAzul:hover {
+    background-color: #0a3d70;
+}
+
+.btnPersonalizado {
+    display: inline-block; /* Necesario para que tome padding */
+    text-decoration: none;
+    background-color: var(--yellow-principal);
+    color: var(--black-principal);
+    border: none;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+    .btnPersonalizado:hover {
+        color: var(--black-principal); /* Mantener texto negro */
+        transform: scale(1.05);
+    }
+
+/* =========================================
+   TABLAS FINANHELP
+   ========================================= */
+.table-finanhelp {
+    color: var(--color-white);
+    border-color: var(--blue-principal);
+    width: 100%;
+    margin-bottom: 1rem;
+    vertical-align: top;
+}
+
+    .table-finanhelp thead th {
+        border-bottom: 2px solid var(--yellow-principal);
+        color: var(--yellow-principal);
+        padding: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        white-space: nowrap; /* Evita que los títulos se partan feo */
+    }
+
+    .table-finanhelp tbody td {
+        border-top: 1px solid #0c3a6d; /* Azul intermedio sutil */
+        padding: 12px;
+        vertical-align: middle;
+    }
+
+    /* Efecto Hover en filas */
+    .table-finanhelp.table-hover tbody tr:hover {
+        color: white;
+        background-color: rgba(242, 201, 76, 0.08); /* Amarillo muy suave */
+        transition: background-color 0.2s ease;
+    }
+
+    /* Enlaces dentro de la tabla */
+    .table-finanhelp tbody td a {
+        color: var(--yellow-principal);
+        text-decoration: none;
+        font-weight: bold;
+        margin-right: 10px;
+        transition: color 0.2s;
+    }
+
+        .table-finanhelp tbody td a:hover {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+
+        /* Enlaces de Peligro (Borrar) */
+        .table-finanhelp tbody td a.text-danger {
+            color: var(--color-danger) !important;
+        }
+
+            .table-finanhelp tbody td a.text-danger:hover {
+                color: var(--color-danger-hover) !important;
+                text-decoration: underline;
+            }
+
+/* Títulos de Páginas */
+h1.titulo-pagina {
+    color: var(--yellow-principal);
+    margin-bottom: 20px;
+    font-weight: bold;
+    border-left: 5px solid var(--yellow-principal);
+    padding-left: 15px;
+}
+
+/* =========================================
+   BOTÓN DE SALIDA (LOGOUT)
+   ========================================= */
+.nav-link-logout {
+    color: var(--color-danger); /* Rojo Base */
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-link-logout:hover {
+    color: var(--color-danger-hover); /* Rojo Clarito al pasar mouse */
+    text-decoration: underline; /* Quitamos el subrayado si quieres */
+    transform: scale(1.05); /* Un pequeño "pop" visual */
+}

@@ -1,0 +1,35 @@
+﻿@model FinanHelp.Models.Logro
+
+@{
+    ViewData["Title"] = "Eliminar Logro";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h4 class="m-0"><i class="bi bi-trophy-fill"></i> Revocar Logro</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="text-white mb-4">¿Vas a eliminar este logro obtenido por el usuario?</p>
+
+                    <div class="card bg-dark border-secondary mx-auto mb-4 p-3">
+                        <h4 class="text-warning mb-2">@Model.TituloLogro</h4>
+                        <p class="text-white-50">@Model.DescripcionLogro</p>
+                        <span class="badge bg-warning text-dark mt-2">+@Model.PuntosOtorgados Puntos</span>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdLogro" />
+                        <button type="submit" class="btn btn-danger btn-lg me-2">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-light btn-lg">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

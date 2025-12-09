@@ -1,0 +1,46 @@
+﻿:root {
+    --black-principal: #010818; /* rgb(1, 8, 24) */
+    --darkblue-principal: #000f26; /* rgb(0, 15, 38) */
+    --blue-principal: #072d54; /* rgb(7, 45, 84) */
+    --yellow-principal: #f2c94c; /* Amarillo principal */
+    --color-white: #ffffff;
+}
+
+/* Animacion de agrandar botones para todos los botones */
+button:hover {
+    transform: scale(1.1);
+}
+/* Botones */
+.botonAmarillo {
+    background-color: var(--yellow-principal);
+    color: var(--black-principal);
+    border: none;
+    padding: 12px 30px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.botonAzul {
+    background-color: var(--blue-principal);
+    color: var(--color-white);
+    border: none;
+    padding: 12px 30px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btnPersonalizado {
+    text-decoration: none;
+    background-color: var(--yellow-principal);
+    color: var(--black-principal);
+    border: none;
+    padding: 12px 30px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}

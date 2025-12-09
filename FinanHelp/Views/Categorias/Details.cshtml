@@ -1,0 +1,65 @@
+﻿@model FinanHelp.Models.Categoria
+
+@{
+    ViewData["Title"] = "Detalle de Categoría";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h3 class="text-warning"><i class="bi bi-tag-fill"></i> Categoría</h3>
+                </div>
+
+                <div class="card-body p-4 text-center text-white">
+
+                    <h1 class="display-5 fw-bold mb-3">@Model.NombreCategoria</h1>
+
+                    <div class="mb-4">
+                        @switch (Model.TipoOperacion)
+                        {
+                            case "Ingreso":
+                                <span class="badge bg-success fs-5">
+                                    <i class="bi bi-arrow-up-circle"></i> Ingreso
+                                </span>
+                                break;
+
+                            case "Gasto":
+                                <span class="badge bg-danger fs-5">
+                                    <i class="bi bi-arrow-down-circle"></i> Gasto
+                                </span>
+                                break;
+
+                            case "Inversion":
+                                <span class="badge bg-info text-dark fs-5">
+                                    <i class="bi bi-graph-up-arrow"></i> Inversión
+                                </span>
+                                break;
+
+                            case "Transferencia":
+                                <span class="badge bg-warning text-dark fs-5">
+                                    <i class="bi bi-arrow-left-right"></i> Transferencia
+                                </span>
+                                break;
+
+                            default:
+                                <span class="badge bg-secondary fs-5">
+                                    @Model.TipoOperacion
+                                </span>
+                                break;
+                        }
+                    </div>
+
+                    <div class="text-center mt-4">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model?.IdCategoria" class="botonAmarillo me-2">Editar</a>
+                        }
+                        <a asp-action="Index" class="btn btn-outline-light">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

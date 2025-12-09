@@ -1,0 +1,146 @@
+﻿@model FinanHelp.Models.Usuario
+
+@{
+    // Si es Admin, título "Crear Usuario", si no "Registro"
+    var esAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = esAdmin ? "Crear Usuario" : "Registro";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center pt-4 border-bottom-0">
+                    <h2 class="titulo-pagina" style="border-left: none;">
+                        @(esAdmin ? "Nuevo Usuario" : "Únete a FinanHelp")
+                    </h2>
+                    <p class="text-muted">Completa tus datos para comenzar tu viaje financiero.</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-3">
+
+                            <!-- SECCIÓN 1: IDENTIFICACIÓN -->
+                            <div class="col-12"><h5 class="text-white border-bottom pb-2">Datos Personales</h5></div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Nombres" class="form-control bg-dark text-white border-secondary" placeholder="Nombres" />
+                                    <label asp-for="Nombres" class="text-white-50"></label>
+                                    <span asp-validation-for="Nombres" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Apellidos" class="form-control bg-dark text-white border-secondary" placeholder="Apellidos" />
+                                    <label asp-for="Apellidos" class="text-white-50"></label>
+                                    <span asp-validation-for="Apellidos" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-floating mb-3">
+                                    <select asp-for="TipoDocumento" class="form-select bg-dark text-white border-secondary">
+                                        <option value="CC">Cédula (CC)</option>
+                                        <option value="TI">Tarjeta Identidad (TI)</option>
+                                        <option value="CE">Cédula Extranjería (CE)</option>
+                                        <option value="PAS">Pasaporte</option>
+                                    </select>
+                                    <label asp-for="TipoDocumento" class="text-white-50">Tipo Doc</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="NumeroDocumento" class="form-control bg-dark text-white border-secondary" placeholder="Número" />
+                                    <label asp-for="NumeroDocumento" class="text-white-50">Número de Documento</label>
+                                    <span asp-validation-for="NumeroDocumento" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="FechaNacimiento" type="date" class="form-control bg-dark text-white border-secondary" />
+                                    <label asp-for="FechaNacimiento" class="text-white-50">Fecha de Nacimiento</label>
+                                    <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- SECCIÓN 2: CUENTA Y CONTACTO -->
+                            <div class="col-12 mt-4"><h5 class="text-white border-bottom pb-2">Cuenta y Contacto</h5></div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Correo" type="email" class="form-control bg-dark text-white border-secondary" placeholder="name@example.com" />
+                                    <label asp-for="Correo" class="text-white-50">Correo Electrónico</label>
+                                    <span asp-validation-for="Correo" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Clave" type="password" class="form-control bg-dark text-white border-secondary" placeholder="Contraseña" />
+                                    <label asp-for="Clave" class="text-white-50">Contraseña</label>
+                                    <span asp-validation-for="Clave" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="PrefijoPais" class="form-control bg-dark text-white border-secondary" value="+57" />
+                                    <label asp-for="PrefijoPais" class="text-white-50">Prefijo</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Telefono" class="form-control bg-dark text-white border-secondary" placeholder="Celular" />
+                                    <label asp-for="Telefono" class="text-white-50">Celular / Teléfono</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Ocupacion" class="form-control bg-dark text-white border-secondary" placeholder="Ocupación" />
+                                    <label asp-for="Ocupacion" class="text-white-50">Ocupación</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="NivelIngresos" type="number" class="form-control bg-dark text-white border-secondary" placeholder="Ingresos" />
+                                    <label asp-for="NivelIngresos" class="text-white-50">Ingresos Mensuales Aprox.</label>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="text-center mt-5">
+                            <button type="submit" class="botonAmarillo btn-lg w-100 mb-3">
+                                <i class="bi bi-check-circle-fill"></i> @(esAdmin ? "Crear Usuario" : "Registrarme")
+                            </button>
+
+                            @if (esAdmin)
+                            {
+                                <a asp-action="Index" class="btn btn-link text-white-50">Cancelar</a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Home" asp-action="Index" class="btn btn-link text-white-50">¿Ya tienes cuenta? Inicia Sesión</a>
+                            }
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

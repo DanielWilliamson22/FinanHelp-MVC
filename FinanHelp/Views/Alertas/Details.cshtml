@@ -1,0 +1,64 @@
+﻿@model FinanHelp.Models.Alerta
+
+@{
+    ViewData["Title"] = "Detalle de Alerta";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h3 class="text-warning"><i class="bi bi-bell-fill"></i> Detalle de Alerta</h3>
+                </div>
+
+                <div class="card-body p-4 text-white">
+                    <div class="text-center mb-4">
+                        <h4 class="fw-bold">@Model.TituloAlerta</h4>
+                        <p class="text-white-50">@Model.FechaCreacion?.ToString("f")</p>
+                        <span class="badge @(Model.Leido ? "bg-secondary" : "bg-danger")">
+                            @(Model.Leido ? "Leída" : "Nueva")
+                        </span>
+                    </div>
+
+                    <div class="p-3 rounded bg-dark border border-secondary mb-4">
+                        <p class="mb-0 text-center fst-italic">"@Model.MensajeAlerta"</p>
+                    </div>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span>Tipo:</span> <strong>@Model.TipoAlerta</strong>
+                        </li>
+                        <!-- Mostramos vínculos solo si existen -->
+                        @if (Model.IdDeuda != null)
+                        {
+                            <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                <span>Deuda Asociada ID:</span> <span>@Model.IdDeuda</span>
+                            </li>
+                        }
+                        @if (Model.IdMeta != null)
+                        {
+                            <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                <span>Meta Asociada ID:</span> <span>@Model.IdMeta</span>
+                            </li>
+                        }
+                        @if (Model.IdPresupuesto != null)
+                        {
+                            <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                <span>Presupuesto ID:</span> <span>@Model.IdPresupuesto</span>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="text-center mt-4">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model?.IdAlerta" class="botonAmarillo me-2">Editar</a>
+                        }
+                        <a asp-action="Index" class="btn btn-outline-light">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

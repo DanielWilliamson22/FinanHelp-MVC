@@ -1,0 +1,69 @@
+﻿/* tablas.css - Estilos globales para tablas FinanHelp */
+
+:root {
+    --black-principal: #010818;
+    --darkblue-principal: #000f26;
+    --blue-principal: #072d54;
+    --yellow-principal: #f2c94c;
+    --color-white: #ffffff;
+}
+
+.table-finanhelp {
+    color: var(--color-white);
+    border-color: var(--blue-principal);
+    width: 100%;
+    margin-bottom: 1rem;
+    vertical-align: top;
+}
+
+    .table-finanhelp thead th {
+        border-bottom: 2px solid var(--yellow-principal);
+        color: var(--yellow-principal);
+        padding: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+    }
+
+    .table-finanhelp tbody td {
+        border-top: 1px solid #0c3a6d; /* Azul intermedio sutil */
+        padding: 12px;
+        vertical-align: middle;
+    }
+
+    /* Efecto Hover */
+    .table-finanhelp.table-hover tbody tr:hover {
+        color: white;
+        background-color: rgba(242, 201, 76, 0.08); /* Amarillo muy suave */
+        transition: background-color 0.2s ease;
+    }
+
+    /* Enlaces dentro de la tabla (Editar, Ver, Borrar) */
+    .table-finanhelp tbody td a {
+        color: var(--yellow-principal);
+        text-decoration: none;
+        font-weight: bold;
+        margin-right: 10px;
+        transition: color 0.2s;
+    }
+
+        .table-finanhelp tbody td a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* Enlaces de peligro (Borrar) */
+        .table-finanhelp tbody td a.text-danger {
+            color: #ff4d4d !important;
+        }
+
+            .table-finanhelp tbody td a.text-danger:hover {
+                color: #ff9999 !important;
+            }
+
+/* Títulos de las páginas */
+h1.titulo-pagina {
+    color: var(--yellow-principal);
+    margin-bottom: 20px;
+    font-weight: bold;
+}

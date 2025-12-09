@@ -1,0 +1,64 @@
+﻿@model IEnumerable<FinanHelp.Models.Presupuesto>
+
+@{
+    ViewData["Title"] = "Mis Presupuestos";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">Presupuestos Mensuales</h1>
+        <a asp-action="Create" class="botonAmarillo"><i class="bi bi-plus-lg"></i> Nuevo Presupuesto</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Presupuesto</th>
+                    <th>Categoría</th>
+                    <th>Límite</th>
+                    <th>Gastado</th>
+                    <th>Vigencia</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    // Calcular porcentaje visual
+                    double porcentaje = 0;
+                    double gastado = (double)item.MontoGastadoActual.GetValueOrDefault();
+                    double limite = (double)item.MontoLimite;
+                    if (limite > 0)
+                    {
+                        porcentaje = (gastado / limite) * 100;
+                    }
+                    var colorBarra = porcentaje > 100 ? "bg-danger" : (porcentaje > 80 ? "bg-warning" : "bg-success");
+
+                    <tr>
+                        <td class="fw-bold text-warning">@Html.DisplayFor(modelItem => item.NombrePresupuesto)</td>
+                        <td>@Html.DisplayFor(modelItem => item.IdCategoriaNavigation.NombreCategoria)</td>
+                        <td>@string.Format("{0:C0}", item.MontoLimite)</td>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <span>@string.Format("{0:C0}", item.MontoGastadoActual)</span>
+                                <div class="progress" style="height: 5px; width: 100px;">
+                                    <div class="progress-bar @colorBarra" role="progressbar" style="width: @(Math.Min(porcentaje, 100))%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="small">
+                            Del @item.FechaInicio.ToString("dd/MM") al @item.FechaFin.ToString("dd/MM")
+                        </td>
+
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdPresupuesto" title="Ver"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.IdPresupuesto" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.IdPresupuesto" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

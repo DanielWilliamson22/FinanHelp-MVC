@@ -1,0 +1,60 @@
+﻿@model IEnumerable<FinanHelp.Models.Movimiento>
+
+@{
+    ViewData["Title"] = "Historial de Movimientos";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">Movimientos</h1>
+        <a asp-action="Create" class="botonAmarillo"><i class="bi bi-plus-lg"></i> Registrar Movimiento</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Categoría</th>
+                    <th>Descripción</th>
+                    <th>Cuenta</th>
+                    <th class="text-end">Monto</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    // Determinar si es gasto o ingreso
+                    var tipo = item.IdCategoriaNavigation?.TipoOperacion ?? "Gasto";
+                    var colorMonto = tipo == "Ingreso" ? "text-success" : "text-danger";
+                    var signo = tipo == "Ingreso" ? "+" : "-";
+
+                    <tr>
+                        <td>
+                            <!-- CORREGIDO -->
+                            @item.FechaMovimiento?.ToString("dd/MM/yyyy")
+                        </td>
+                        <td>
+                            <span class="badge bg-dark border border-secondary">
+                                @Html.DisplayFor(modelItem => item.IdCategoriaNavigation.NombreCategoria)
+                            </span>
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                        <td>@Html.DisplayFor(modelItem => item.IdCuentaNavigation.NombrePersonalizado)</td>
+
+                        <td class="text-end fw-bold @colorMonto">
+                            @signo @string.Format("{0:C0}", item.Monto)
+                        </td>
+
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdMovimiento" title="Ver"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.IdMovimiento" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.IdMovimiento" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

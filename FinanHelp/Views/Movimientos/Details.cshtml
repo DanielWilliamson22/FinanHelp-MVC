@@ -1,0 +1,50 @@
+﻿@model FinanHelp.Models.Movimiento
+
+@{
+    ViewData["Title"] = "Detalle Movimiento";
+    // Determinar color
+    var tipo = Model.IdCategoriaNavigation?.TipoOperacion ?? "Gasto";
+    var color = tipo == "Ingreso" ? "text-success" : "text-danger";
+    var signo = tipo == "Ingreso" ? "+" : "-";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h3 class="text-white"><i class="bi bi-receipt"></i> Detalle de Transacción</h3>
+                </div>
+
+                <div class="card-body p-4 text-white">
+                    <div class="text-center mb-4 border-bottom border-secondary pb-4">
+                        <p class="text-white-50 mb-1">Monto</p>
+                        <h1 class="@color display-3 fw-bold">@signo @string.Format("{0:C0}", Model.Monto)</h1>
+                        <span class="badge bg-dark border border-secondary mt-2">
+                            @Model.IdCategoriaNavigation?.NombreCategoria
+                        </span>
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4 text-warning">Fecha:</dt>
+                        <dd class="col-sm-8">@Model.FechaMovimiento?.ToString("f")</dd>
+
+                        <dt class="col-sm-4 text-warning">Descripción:</dt>
+                        <dd class="col-sm-8">@Model.Descripcion</dd>
+
+                        <dt class="col-sm-4 text-warning">Beneficiario:</dt>
+                        <dd class="col-sm-8">@(Model.Beneficiario ?? "--")</dd>
+
+                        <dt class="col-sm-4 text-warning">Cuenta:</dt>
+                        <dd class="col-sm-8">@Model.IdCuentaNavigation?.NombrePersonalizado</dd>
+                    </dl>
+
+                    <div class="text-center mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model?.IdMovimiento" class="botonAmarillo me-2">Editar</a>
+                        <a asp-action="Index" class="btn btn-outline-light">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+﻿@model FinanHelp.Models.Movimiento
+
+@{
+    ViewData["Title"] = "Eliminar Movimiento";
+    // Lógica visual simple para distinguir Gasto/Ingreso
+    var tipo = Model.IdCategoriaNavigation?.TipoOperacion ?? "Gasto";
+    var colorMonto = tipo == "Ingreso" ? "text-success" : "text-danger";
+    var signo = tipo == "Ingreso" ? "+" : "-";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h4 class="m-0"><i class="bi bi-eraser-fill"></i> Borrar Movimiento</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="text-white mb-4">¿Confirmas eliminar esta transacción del historial?</p>
+
+                    <div class="card bg-dark border-secondary mx-auto mb-4 p-3">
+                        <h6 class="text-white-50">@Model.FechaMovimiento?.ToString("D")</h6>
+                        <h2 class="@colorMonto fw-bold my-2">@signo @string.Format("{0:C0}", Model.Monto)</h2>
+                        <p class="text-white mb-0">@Model.Descripcion</p>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdMovimiento" />
+                        <button type="submit" class="btn btn-danger btn-lg me-2">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-light btn-lg">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

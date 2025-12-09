@@ -1,0 +1,50 @@
+﻿@model IEnumerable<FinanHelp.Models.Deuda>
+
+@{
+    ViewData["Title"] = "Mis Deudas";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">Control de Deudas</h1>
+        <a asp-action="Create" class="botonAmarillo"><i class="bi bi-plus-lg"></i> Registrar Deuda</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Deuda</th>
+                    <th>Acreedor</th>
+                    <th>Monto Total</th>
+                    <th>Pendiente</th>
+                    <th>Próximo Pago</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-warning">@Html.DisplayFor(modelItem => item.NombreDeuda)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Acreedor)</td>
+                        <td>@string.Format("{0:C0}", item.MontoTotal)</td>
+                        <td class="text-danger fw-bold">@string.Format("{0:C0}", item.SaldoPendiente)</td>
+                        <td>Día @Html.DisplayFor(modelItem => item.DiaCortePago)</td>
+                        <td>
+                            <span class="badge @(item.EstadoDeuda == "Pagada" ? "bg-success" : "bg-danger")">
+                                @Html.DisplayFor(modelItem => item.EstadoDeuda)
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdDeuda" title="Ver"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.IdDeuda" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.IdDeuda" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@model FinanHelp.Models.Categoria
+
+@{
+    ViewData["Title"] = "Eliminar Categoría";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h4 class="m-0"><i class="bi bi-exclamation-triangle"></i> Eliminar Categoría</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="text-white mb-4">¿Seguro que deseas eliminar esta categoría? Podría afectar los historiales.</p>
+
+                    <div class="card bg-dark border-secondary mx-auto mb-4 p-3">
+                        <h3 class="text-white mb-2">@Model.NombreCategoria</h3>
+                        <span class="badge @(Model.TipoOperacion == "Ingreso" ? "bg-success" : "bg-danger") fs-6">
+                            @Model.TipoOperacion
+                        </span>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdCategoria" />
+                        <button type="submit" class="btn btn-danger btn-lg me-2">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-light btn-lg">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

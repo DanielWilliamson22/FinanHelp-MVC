@@ -1,0 +1,61 @@
+﻿@model FinanHelp.Models.Presupuesto
+
+@{
+    ViewData["Title"] = "Detalle Presupuesto";
+    
+    double porcentaje = 0;
+    double gastado = (double)Model.MontoGastadoActual.GetValueOrDefault();
+    double limite = (double)Model.MontoLimite;
+    if(limite > 0) {
+        porcentaje = (gastado / limite) * 100;
+    }
+    var colorBarra = porcentaje > 100 ? "bg-danger" : (porcentaje > 80 ? "bg-warning" : "bg-success");
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h3 class="text-warning"><i class="bi bi-pie-chart-fill"></i> Presupuesto</h3>
+                </div>
+                
+                <div class="card-body p-4 text-white">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">@Model.NombrePresupuesto</h2>
+                        <p class="text-white-50">Categoría: @Model.IdCategoriaNavigation?.NombreCategoria</p>
+                    </div>
+
+                    <div class="bg-dark p-3 rounded border border-secondary mb-4">
+                         <div class="d-flex justify-content-between mb-2">
+                            <span>Gastado: <strong>@string.Format("{0:C0}", Model.MontoGastadoActual)</strong></span>
+                            <span>Límite: <strong>@string.Format("{0:C0}", Model.MontoLimite)</strong></span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar @colorBarra" role="progressbar" style="width: @(Math.Min(porcentaje, 100))%">
+                                @Math.Round(porcentaje)%
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span>Inicio:</span> <strong>@Model.FechaInicio.ToString("dd/MM/yyyy")</strong>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span>Fin:</span> <strong>@Model.FechaFin.ToString("dd/MM/yyyy")</strong>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span>Alerta al:</span> <strong>@Model.PorcentajeAlerta %</strong>
+                        </li>
+                    </ul>
+
+                    <div class="text-center mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model?.IdPresupuesto" class="botonAmarillo me-2">Editar</a>
+                        <a asp-action="Index" class="btn btn-outline-light">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+﻿@model FinanHelp.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Eliminar Cuenta";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h4 class="m-0"><i class="bi bi-bank"></i> Cerrar Cuenta</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="text-white mb-4">¡Atención! Estás a punto de eliminar una cuenta financiera.</p>
+
+                    <div class="card bg-dark border-secondary mx-auto mb-4 p-3">
+                        <h4 class="text-warning mb-1">@Model.NombrePersonalizado</h4>
+                        <p class="text-white-50 mb-2">@Model.EntidadFinanciera - @Model.NumeroCuentaBancaria</p>
+                        <h2 class="text-success">@string.Format("{0:C0}", Model.SaldoActual)</h2>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdCuenta" />
+                        <button type="submit" class="btn btn-danger btn-lg me-2">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-light btn-lg">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

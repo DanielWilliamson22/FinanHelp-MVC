@@ -1,0 +1,57 @@
+﻿@model FinanHelp.Models.Meta
+
+@{
+    ViewData["Title"] = "Detalle de Meta";
+    // Cálculo de progreso
+    double progreso = 0;
+    double ahorrado = (double)Model.MontoAhorrado.GetValueOrDefault();
+    double objetivo = (double)Model.MontoObjetivo;
+    if (objetivo > 0)
+    {
+        progreso = ( ahorrado / objetivo ) * 100;
+    }
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h3 class="text-warning"><i class="bi bi-flag-fill"></i> Meta de Ahorro</h3>
+                </div>
+
+                <div class="card-body p-4 text-white">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">@Model.NombreMeta</h2>
+                        <h1 class="text-success fw-bold">@string.Format("{0:C0}", Model.MontoAhorrado)</h1>
+                        <p class="text-muted">Objetivo: @string.Format("{0:C0}", Model.MontoObjetivo)</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="small text-warning mb-1">Progreso: @Math.Round(progreso, 1)%</label>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: @(Math.Min(progreso, 100))%"></div>
+                        </div>
+                    </div>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span>Fecha Límite:</span> <strong>@Model.FechaLimite.ToString("dd/MM/yyyy")</strong>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span>Prioridad:</span> <span class="badge bg-info text-dark">@Model.Prioridad</span>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span>Estado:</span> <strong>@Model.EstadoMeta</strong>
+                        </li>
+                    </ul>
+
+                    <div class="text-center mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model?.IdMeta" class="botonAmarillo me-2">Editar</a>
+                        <a asp-action="Index" class="btn btn-outline-light">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

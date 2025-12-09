@@ -1,0 +1,57 @@
+﻿@model FinanHelp.Models.Usuario
+
+@{
+    ViewData["Title"] = "Eliminar Usuario";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Tarjeta de Peligro -->
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h3 class="m-0"><i class="bi bi-exclamation-triangle-fill"></i> Confirmar Eliminación</h3>
+                </div>
+
+                <div class="card-body text-center p-5">
+                    <h4 class="text-white mb-4">¿Estás seguro de que deseas eliminar a este usuario?</h4>
+                    <p class="text-muted">Esta acción podría ser irreversible.</p>
+
+                    <!-- Tarjeta de Identificación Mini -->
+                    <div class="card bg-dark border-secondary mx-auto mb-4" style="max-width: 400px;">
+                        <div class="card-body text-start">
+                            <h5 class="text-warning mb-3 text-center">@Model.Nombres @Model.Apellidos</h5>
+
+                            <p class="mb-1">
+                                <strong class="text-muted">Documento:</strong>
+                                <span class="text-white">@Model.TipoDocumento @Model.NumeroDocumento</span>
+                            </p>
+                            <p class="mb-1">
+                                <strong class="text-muted">Correo:</strong>
+                                <span class="text-white">@Model.Correo</span>
+                            </p>
+                            <p class="mb-0">
+                                <strong class="text-muted">Rol:</strong>
+                                <span class="badge bg-info text-dark">@Model.Rol</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <form asp-action="Delete" class="d-inline">
+                        <input type="hidden" asp-for="IdUsuario" />
+                        <button type="submit" class="btn btn-danger btn-lg me-3 px-4">
+                            <i class="bi bi-trash-fill"></i> Eliminar Definitivamente
+                        </button>
+                    </form>
+
+                    <a asp-action="Index" class="btn btn-outline-light btn-lg px-4">
+                        Cancelar
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

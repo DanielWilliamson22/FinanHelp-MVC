@@ -1,0 +1,63 @@
+﻿@model IEnumerable<FinanHelp.Models.Logro>
+
+@{
+    ViewData["Title"] = "Mis Logros";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">Sala de Trofeos</h1>
+        @if (esAdmin)
+        {
+            <a asp-action="Create" class="botonAmarillo"><i class="bi bi-plus-lg"></i> Otorgar Logro</a>
+        }
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Logro</th>
+                    <th>Descripción</th>
+                    <th>Puntos</th>
+                    <th>Fecha</th>
+                    @if (esAdmin)
+                    {
+                        <th>Usuario</th>
+                    }
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-warning">
+                            <i class="bi bi-trophy-fill text-warning"></i> @Html.DisplayFor(modelItem => item.TituloLogro)
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.DescripcionLogro)</td>
+                        <td class="fw-bold text-info">+@Html.DisplayFor(modelItem => item.PuntosOtorgados)</td>
+                        <td>
+                            <!-- CORREGIDO -->
+                            @item.FechaObtencion?.ToString("dd/MM/yyyy")
+                        </td>
+                        @if (esAdmin)
+                        {
+                            <td>@item.IdUsuarioNavigation?.Correo</td>
+                        }
+
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdLogro" title="Ver"><i class="bi bi-eye"></i></a>
+                            @if (esAdmin)
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.IdLogro" title="Editar"><i class="bi bi-pencil"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.IdLogro" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

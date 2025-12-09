@@ -1,0 +1,97 @@
+﻿@model FinanHelp.Models.Presupuesto
+
+@{
+    ViewData["Title"] = "Editar Presupuesto";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h2 class="titulo-pagina" style="border-left: none;">Editar Presupuesto</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="IdPresupuesto" />
+                        @if (!esAdmin)
+                        {
+                            <input type="hidden" asp-for="IdUsuario" />
+                        }
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="NombrePresupuesto" class="form-control bg-dark text-white border-secondary" placeholder="Nombre" />
+                            <label asp-for="NombrePresupuesto" class="text-white-50">Nombre (Ej: Gastos Diciembre)</label>
+                            <span asp-validation-for="NombrePresupuesto" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select asp-for="IdCategoria" class="form-select bg-dark text-white border-secondary" asp-items="ViewBag.IdCategoria"></select>
+                                    <label asp-for="IdCategoria" class="text-white-50">Categoría a Limitar</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="MontoLimite" type="number" class="form-control bg-dark text-white border-secondary" placeholder="Lim" />
+                                    <label asp-for="MontoLimite" class="text-white-50">Límite Mensual</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="FechaInicio" type="date" class="form-control bg-dark text-white border-secondary" />
+                                    <label asp-for="FechaInicio" class="text-white-50">Fecha Inicio</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="FechaFin" type="date" class="form-control bg-dark text-white border-secondary" />
+                                    <label asp-for="FechaFin" class="text-white-50">Fecha Fin</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="MontoGastadoActual" type="number" class="form-control bg-dark text-white border-secondary" placeholder="Gastado" />
+                                    <label asp-for="MontoGastadoActual" class="text-white-50">Gastado Actualmente (Auto)</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="PorcentajeAlerta" type="number" class="form-control bg-dark text-white border-secondary" placeholder="Porc" />
+                                    <label asp-for="PorcentajeAlerta" class="text-white-50">% Para Alerta (Ej: 80)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (esAdmin)
+                        {
+                            <div class="form-group mt-3">
+                                <label asp-for="IdUsuario" class="text-danger">Dueño (Admin)</label>
+                                <select asp-for="IdUsuario" class="form-select bg-dark text-white border-danger" asp-items="ViewBag.IdUsuario"></select>
+                            </div>
+                        }
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="botonAmarillo me-2"><i class="bi bi-save"></i> Guardar</button>
+                            <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

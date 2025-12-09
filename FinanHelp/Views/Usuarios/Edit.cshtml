@@ -1,0 +1,169 @@
+﻿@model FinanHelp.Models.Usuario
+
+@{
+    ViewData["Title"] = "Editar Perfil";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <!-- Tarjeta de Edición -->
+            <div class="card shadow" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h2 class="titulo-pagina" style="border-left: none;">Editar Información</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Campos Ocultos -->
+                        <input type="hidden" asp-for="IdUsuario" />
+                        <input type="hidden" asp-for="FechaRegistro" />
+                        <input type="hidden" asp-for="FechaUltimoAcceso" />
+
+                        @if (!esAdmin)
+                        {
+                            <input type="hidden" asp-for="Rol" />
+                            <input type="hidden" asp-for="EstadoUsuario" />
+                        }
+
+                        <div class="row g-3">
+                            <!-- COLUMNA IZQUIERDA: Datos Personales -->
+                            <div class="col-md-6">
+                                <h5 class="text-white border-bottom pb-2 mb-3">Datos Personales</h5>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="Nombres" class="control-label text-warning"></label>
+                                    <input asp-for="Nombres" class="form-control bg-dark text-white border-secondary" />
+                                    <span asp-validation-for="Nombres" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="Apellidos" class="control-label text-warning"></label>
+                                    <input asp-for="Apellidos" class="form-control bg-dark text-white border-secondary" />
+                                    <span asp-validation-for="Apellidos" class="text-danger"></span>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-4">
+                                        <div class="form-group mb-3">
+                                            <label asp-for="TipoDocumento" class="control-label text-warning">Tipo</label>
+                                            <select asp-for="TipoDocumento" class="form-select bg-dark text-white border-secondary">
+                                                <option value="CC">CC</option>
+                                                <option value="TI">TI</option>
+                                                <option value="CE">CE</option>
+                                                <option value="PAS">PAS</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-8">
+                                        <div class="form-group mb-3">
+                                            <label asp-for="NumeroDocumento" class="control-label text-warning">Número</label>
+                                            <input asp-for="NumeroDocumento" class="form-control bg-dark text-white border-secondary" readonly />
+                                            <small class="text-muted" style="font-size: 0.75rem;">(Contacta a soporte para cambiar)</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="FechaNacimiento" class="control-label text-warning">Fecha Nacimiento</label>
+                                    <input asp-for="FechaNacimiento" type="date" class="form-control bg-dark text-white border-secondary" />
+                                    <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- COLUMNA DERECHA: Contacto y Seguridad -->
+                            <div class="col-md-6">
+                                <h5 class="text-white border-bottom pb-2 mb-3">Contacto y Seguridad</h5>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="Correo" class="control-label text-warning"></label>
+                                    <input asp-for="Correo" class="form-control bg-dark text-white border-secondary" />
+                                    <span asp-validation-for="Correo" class="text-danger"></span>
+                                </div>
+
+                                <!-- CAMPO CLÁSICO DE CONTRASEÑA -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Clave" class="control-label text-warning">Contraseña</label>
+                                    <input asp-for="Clave" type="password" class="form-control bg-dark text-white border-secondary" value="@Model.Clave" />
+                                    <span asp-validation-for="Clave" class="text-danger"></span>
+                                </div>
+
+                                <!-- AQUÍ ESTABA EL ERROR: FALTABAN ESTOS INPUTS -->
+                                <div class="row">
+                                    <div class="col-4">
+                                        <div class="form-group mb-3">
+                                            <label asp-for="PrefijoPais" class="control-label text-warning">Prefijo</label>
+                                            <input asp-for="PrefijoPais" class="form-control bg-dark text-white border-secondary" />
+                                        </div>
+                                    </div>
+                                    <div class="col-8">
+                                        <div class="form-group mb-3">
+                                            <label asp-for="Telefono" class="control-label text-warning">Teléfono</label>
+                                            <input asp-for="Telefono" class="form-control bg-dark text-white border-secondary" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="Ocupacion" class="control-label text-warning">Ocupación</label>
+                                    <input asp-for="Ocupacion" class="form-control bg-dark text-white border-secondary" />
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="NivelIngresos" class="control-label text-warning">Ingresos Aprox.</label>
+                                    <input asp-for="NivelIngresos" class="form-control bg-dark text-white border-secondary" type="number" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECCIÓN ADMIN -->
+                        @if (esAdmin)
+                        {
+                            <div class="row mt-3 pt-3 border-top border-secondary">
+                                <div class="col-12"><h5 class="text-danger">Zona Administrativa</h5></div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="Rol" class="control-label text-white"></label>
+                                        <select asp-for="Rol" class="form-select bg-dark text-white border-danger">
+                                            <option value="Cliente">Cliente</option>
+                                            <option value="Admin">Admin</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="EstadoUsuario" class="control-label text-white"></label>
+                                        <select asp-for="EstadoUsuario" class="form-select bg-dark text-white border-danger">
+                                            <option value="Activo">Activo</option>
+                                            <option value="Inactivo">Inactivo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- BOTONES -->
+                        <div class="form-group mt-4 text-center">
+                            <button type="submit" class="botonAmarillo me-3">
+                                <i class="bi bi-save"></i> Guardar Cambios
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

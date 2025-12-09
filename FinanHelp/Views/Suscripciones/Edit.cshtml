@@ -1,0 +1,77 @@
+﻿@model FinanHelp.Models.Suscripcion
+
+@{
+    ViewData["Title"] = "Editar Suscripción";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h2 class="titulo-pagina" style="border-left: none;">Editar Suscripción</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="IdSuscripcion" />
+
+                        <!-- Si NO es admin, mantenemos el usuario oculto para no perder la relación -->
+                        @if (!esAdmin)
+                        {
+                            <input type="hidden" asp-for="IdUsuario" />
+                        }
+
+                        <div class="form-group mb-3">
+                            <label asp-for="NombreServicio" class="control-label text-warning mb-1">Nombre del Servicio</label>
+                            <input asp-for="NombreServicio" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="NombreServicio" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Monto" class="control-label text-warning mb-1">Costo Mensual</label>
+                                    <input asp-for="Monto" type="number" class="form-control bg-dark text-white border-secondary" />
+                                    <span asp-validation-for="Monto" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="DiaPago" class="control-label text-warning mb-1">Día de Pago</label>
+                                    <input asp-for="DiaPago" type="number" min="1" max="31" class="form-control bg-dark text-white border-secondary" />
+                                    <span asp-validation-for="DiaPago" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (esAdmin)
+                        {
+                            <div class="form-group mb-3">
+                                <label asp-for="IdUsuario" class="control-label text-danger">Propietario (Admin)</label>
+                                <select asp-for="IdUsuario" class="form-select bg-dark text-white border-danger" asp-items="ViewBag.IdUsuario"></select>
+                            </div>
+                        }
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="botonAmarillo me-2">
+                                <i class="bi bi-check-lg"></i> Actualizar
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

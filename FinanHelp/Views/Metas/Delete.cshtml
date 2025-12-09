@@ -1,0 +1,37 @@
+﻿@model FinanHelp.Models.Meta
+
+@{
+    ViewData["Title"] = "Eliminar Meta";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h4 class="m-0"><i class="bi bi-flag-fill"></i> Eliminar Meta</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="text-white mb-4">¿Deseas rendirte o borrar esta meta de ahorro?</p>
+
+                    <div class="card bg-dark border-secondary mx-auto mb-4 p-3">
+                        <h4 class="text-warning mb-2">@Model.NombreMeta</h4>
+                        <div class="d-flex justify-content-between px-4">
+                            <span class="text-white-50">Objetivo: @string.Format("{0:C0}", Model.MontoObjetivo)</span>
+                            <span class="text-success fw-bold">Ahorrado: @string.Format("{0:C0}", Model.MontoAhorrado)</span>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdMeta" />
+                        <button type="submit" class="btn btn-danger btn-lg me-2">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-light btn-lg">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

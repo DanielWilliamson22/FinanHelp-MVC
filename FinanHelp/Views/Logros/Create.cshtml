@@ -1,0 +1,55 @@
+﻿@model FinanHelp.Models.Logro
+
+@{
+    ViewData["Title"] = "Crear Logro";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h2 class="titulo-pagina" style="border-left: none;">Crear Logro</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="TituloLogro" class="form-control bg-dark text-white border-secondary" placeholder="Titulo" />
+                            <label asp-for="TituloLogro" class="text-white-50">Título del Logro</label>
+                            <span asp-validation-for="TituloLogro" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="DescripcionLogro" class="form-control bg-dark text-white border-secondary" placeholder="Desc" />
+                            <label asp-for="DescripcionLogro" class="text-white-50">Descripción</label>
+                        </div>
+
+                        @if (esAdmin)
+                        {
+                            <div class="form-group mb-3">
+                                <label asp-for="IdUsuario" class="text-danger">Otorgar a (Admin)</label>
+                                <select asp-for="IdUsuario" class="form-select bg-dark text-white border-danger" asp-items="ViewBag.IdUsuario"></select>
+                            </div>
+                        }
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="botonAmarillo me-2"><i class="bi bi-trophy"></i> Crear</button>
+                            <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

@@ -1,0 +1,35 @@
+﻿@model FinanHelp.Models.Alerta
+
+@{
+    ViewData["Title"] = "Eliminar Alerta";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h4 class="m-0"><i class="bi bi-trash-fill"></i> Eliminar Alerta</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="text-white mb-4">¿Estás seguro de que quieres eliminar esta notificación?</p>
+
+                    <div class="card bg-dark border-secondary mx-auto mb-4 p-3">
+                        <h5 class="text-warning mb-2">@Model.TituloAlerta</h5>
+                        <p class="text-white-50 fst-italic small">"@Model.MensajeAlerta"</p>
+                        <small class="text-muted">Fecha: @Model.FechaCreacion?.ToString("dd/MM/yyyy")</small>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdAlerta" />
+                        <button type="submit" class="btn btn-danger btn-lg me-2">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-light btn-lg">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

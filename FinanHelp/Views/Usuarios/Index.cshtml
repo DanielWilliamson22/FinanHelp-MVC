@@ -1,0 +1,101 @@
+﻿@model IEnumerable<FinanHelp.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Perfil";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado y Botón Crear (Solo Admin) -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">@(esAdmin ? "Gestión de Usuarios" : "Mi Perfil")</h1>
+
+        @if (esAdmin)
+        {
+            <a asp-action="Create" class="botonAmarillo">
+                <i class="bi bi-person-plus-fill"></i> Crear Nuevo Usuario
+            </a>
+        }
+    </div>
+
+    <!-- Tabla Estilizada -->
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Nombre Completo</th>
+                    <th>Documento</th>
+                    <th>@Html.DisplayNameFor(model => model.Correo)</th>
+                    <th>@Html.DisplayNameFor(model => model.Telefono)</th>
+                    <th>@Html.DisplayNameFor(model => model.Ocupacion)</th>
+
+                    @if (esAdmin)
+                    {
+                        <th>@Html.DisplayNameFor(model => model.Rol)</th>
+                        <th>Estado</th>
+                    }
+
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-white">
+                            <i class="bi bi-person-circle text-warning"></i>
+                            @Html.DisplayFor(modelItem => item.Nombres) @Html.DisplayFor(modelItem => item.Apellidos)
+                        </td>
+                        <td>
+                            @item.TipoDocumento @item.NumeroDocumento
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Correo)
+                        </td>
+                        <td>
+                            @item.PrefijoPais @item.Telefono
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Ocupacion)
+                        </td>
+
+                        @if (esAdmin)
+                        {
+                            <td>
+                                @if (item.Rol == "Admin")
+                                {
+                                    <span class="badge bg-warning text-dark">Admin</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info text-dark">Cliente</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.EstadoUsuario == "Activo")
+                                {
+                                    <span class="text-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Inactivo</span>
+                                }
+                            </td>
+                        }
+
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdUsuario" title="Ver"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.IdUsuario" title="Editar"><i class="bi bi-pencil"></i></a>
+
+                            @if (esAdmin && item.Rol != "Admin")
+                            {
+                                <a asp-action="Delete" asp-route-id="@item.IdUsuario" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

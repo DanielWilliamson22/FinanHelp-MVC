@@ -1,0 +1,36 @@
+﻿@model FinanHelp.Models.Logro
+
+@{
+    ViewData["Title"] = "Detalle de Logro";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <i class="bi bi-trophy-fill text-warning display-1"></i>
+                </div>
+
+                <div class="card-body p-4 text-center text-white">
+                    <h2 class="fw-bold mt-2">@Model.TituloLogro</h2>
+                    <span class="badge bg-warning text-dark fs-6 mb-3">+@Model.PuntosOtorgados Puntos</span>
+
+                    <p class="lead">@Model.DescripcionLogro</p>
+
+                    <p class="text-white-50 mt-4 small">
+                        Conseguido el: @Model.FechaObtencion?.ToString("D")
+                    </p>
+
+                    <div class="text-center mt-4">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model?.IdLogro" class="botonAmarillo me-2">Editar</a>
+                        }
+                        <a asp-action="Index" class="btn btn-outline-light">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

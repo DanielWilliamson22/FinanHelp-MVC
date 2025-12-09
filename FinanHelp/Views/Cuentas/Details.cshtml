@@ -1,0 +1,45 @@
+﻿@model FinanHelp.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Detalle de Cuenta";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h3 class="text-warning"><i class="bi bi-wallet2"></i> Información de Cuenta</h3>
+                </div>
+
+                <div class="card-body p-4 text-white">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">@Model.NombrePersonalizado</h2>
+                        <h1 class="text-success display-4 fw-bold">@string.Format("{0:C0}", Model.SaldoActual)</h1>
+                        <span class="badge bg-dark border border-secondary">@Model.TipoCuenta</span>
+                    </div>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span><i class="bi bi-bank"></i> Entidad:</span>
+                            <strong>@Model.EntidadFinanciera</strong>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span><i class="bi bi-123"></i> Número:</span>
+                            <strong>@Model.NumeroCuentaBancaria</strong>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                            <span>Estado:</span>
+                            <span class="@(Model.EstadoCuenta == "Activa" ? "text-success" : "text-muted")">@Model.EstadoCuenta</span>
+                        </li>
+                    </ul>
+
+                    <div class="text-center mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model?.IdCuenta" class="botonAmarillo me-2">Editar</a>
+                        <a asp-action="Index" class="btn btn-outline-light">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

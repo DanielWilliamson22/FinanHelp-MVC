@@ -1,0 +1,36 @@
+﻿@model FinanHelp.Models.Suscripcion
+
+@{
+    ViewData["Title"] = "Eliminar Suscripción";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card border-danger shadow-lg" style="background-color: #021024;">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h4 class="m-0"><i class="bi bi-exclamation-triangle"></i> Eliminar Suscripción</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="text-white mb-4">¿Estás seguro de que quieres cancelar y eliminar esta suscripción?</p>
+
+                    <div class="card bg-dark border-secondary mx-auto mb-4 p-3">
+                        <h3 class="text-warning mb-0">@Model.NombreServicio</h3>
+                        <p class="text-white lead mt-2">@string.Format("{0:C0}", Model.Monto)</p>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdSuscripcion" />
+                        <button type="submit" class="btn btn-danger btn-lg me-2">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-light btn-lg">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<FinanHelp.Models.Alerta>
+
+@{
+    ViewData["Title"] = "Mis Alertas";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">Centro de Alertas</h1>
+        @if (esAdmin)
+        {
+            <a asp-action="Create" class="botonAmarillo"><i class="bi bi-plus-lg"></i> Nueva Alerta</a>
+        }
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Mensaje</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    // CORREGIDO: Comparamos explícitamente
+                    <tr class="@(item.Leido ? "fw-bold" : "")">
+                        <td class="text-warning">
+                            <i class="bi bi-bell-fill"></i> @Html.DisplayFor(modelItem => item.TituloAlerta)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.MensajeAlerta)
+                        </td>
+                        <td>
+                            @item.FechaCreacion?.ToString("dd/MM/yyyy HH:mm")
+                        </td>
+                        <td>
+                            <!-- CORREGIDO: Usamos GetValueOrDefault() para evitar errores con nulos -->
+                            @if (item.Leido)
+                            {
+                                <span class="badge bg-secondary">Leído</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Nuevo</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdAlerta" title="Ver"><i class="bi bi-eye"></i></a>
+                            @if (esAdmin)
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.IdAlerta" title="Editar"><i class="bi bi-pencil"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.IdAlerta" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

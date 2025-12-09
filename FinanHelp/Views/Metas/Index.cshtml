@@ -1,0 +1,54 @@
+﻿@model IEnumerable<FinanHelp.Models.Meta>
+
+@{
+    ViewData["Title"] = "Mis Metas";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="titulo-pagina">Metas de Ahorro</h1>
+        <a asp-action="Create" class="botonAmarillo"><i class="bi bi-plus-lg"></i> Nueva Meta</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-finanhelp table-hover">
+            <thead>
+                <tr>
+                    <th>Meta</th>
+                    <th>Objetivo</th>
+                    <th>Ahorrado</th>
+                    <th>Fecha Límite</th>
+                    <th>Prioridad</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-warning">
+                            <i class="bi bi-flag-fill"></i> @Html.DisplayFor(modelItem => item.NombreMeta)
+                        </td>
+                        <td>@string.Format("{0:C0}", item.MontoObjetivo)</td>
+                        <td class="fw-bold text-success">@string.Format("{0:C0}", item.MontoAhorrado)</td>
+                        <td>@item.FechaLimite.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <span class="badge bg-dark border border-secondary">@Html.DisplayFor(modelItem => item.Prioridad)</span>
+                        </td>
+                        <td>
+                            <span class="badge @(item.EstadoMeta == "Completada" ? "bg-success" : "bg-primary")">
+                                @Html.DisplayFor(modelItem => item.EstadoMeta)
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdMeta" title="Ver"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.IdMeta" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.IdMeta" class="text-danger" title="Borrar"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

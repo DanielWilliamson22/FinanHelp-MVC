@@ -1,0 +1,98 @@
+﻿@model FinanHelp.Models.Deuda
+
+@{
+    ViewData["Title"] = "Nueva Deuda";
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg" style="background-color: #021024; border: 1px solid var(--yellow-principal);">
+                <div class="card-header text-center border-bottom-0 pt-4">
+                    <h2 class="titulo-pagina" style="border-left: none;">Registrar Deuda</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="NombreDeuda" class="form-control bg-dark text-white border-secondary" placeholder="Nombre" />
+                                    <label asp-for="NombreDeuda" class="text-white-50">Nombre de la Deuda</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="Acreedor" class="form-control bg-dark text-white border-secondary" placeholder="Acreedor" />
+                                    <label asp-for="Acreedor" class="text-white-50">Acreedor</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input asp-for="DescripcionDeuda" class="form-control bg-dark text-white border-secondary" placeholder="Desc" />
+                                    <label asp-for="DescripcionDeuda" class="text-white-50">Descripción (Opcional)</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-floating">
+                                    <input asp-for="MontoTotal" type="number" class="form-control bg-dark text-white border-secondary" placeholder="Total" />
+                                    <label asp-for="MontoTotal" class="text-white-50">Monto Total</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-floating">
+                                    <input asp-for="SaldoPendiente" type="number" class="form-control bg-dark text-white border-secondary" placeholder="Pendiente" />
+                                    <label asp-for="SaldoPendiente" class="text-white-50">Saldo Pendiente</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-floating">
+                                    <input asp-for="DiaCortePago" type="number" class="form-control bg-dark text-white border-secondary" placeholder="Dia" />
+                                    <label asp-for="DiaCortePago" class="text-white-50">Día de Pago (1-31)</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="FechaInicioDeuda" type="date" class="form-control bg-dark text-white border-secondary" />
+                                    <label asp-for="FechaInicioDeuda" class="text-white-50">Fecha Inicio</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="FechaLimiteTotal" type="date" class="form-control bg-dark text-white border-secondary" />
+                                    <label asp-for="FechaLimiteTotal" class="text-white-50">Fecha Límite</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (esAdmin)
+                        {
+                            <div class="form-group mt-3">
+                                <label asp-for="IdUsuario" class="text-danger">Dueño (Admin)</label>
+                                <select asp-for="IdUsuario" class="form-select bg-dark text-white border-danger" asp-items="ViewBag.IdUsuario"></select>
+                            </div>
+                        }
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="botonAmarillo me-2"><i class="bi bi-save"></i> Guardar</button>
+                            <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
